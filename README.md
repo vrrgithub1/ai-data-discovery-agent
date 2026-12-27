@@ -34,6 +34,10 @@ The project separates deterministic Pandas profiling from OpenAI synthesis. Pand
 
 All counts and anomaly findings come from the deterministic profiling step. The LLM is restricted to interpreting the supplied profile and preparing engineering-oriented recommendations.
 
+## Architecture
+
+![Architecture Diagram](./Architecture-Diagram.png)
+
 ## Project Structure
 
 ```text
