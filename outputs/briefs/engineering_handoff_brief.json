@@ -1,0 +1,217 @@
+{
+  "profile": {
+    "row_count": 247,
+    "column_count": 10,
+    "duplicate_rows": 0,
+    "key_checks": {
+      "employee_id_is_unique": false,
+      "employee_id_plus_plan_type_is_unique": true
+    },
+    "domain_flags": {
+      "negative_contributions": 3,
+      "family_tier_zero_dependents": 2,
+      "effective_before_hire": 4,
+      "mixed_effective_date_formats": 1
+    },
+    "columns": [
+      {
+        "column": "employee_id",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 100,
+        "uniqueness_pct": 40.49,
+        "sample_values": [
+          "E-1001",
+          "E-1002",
+          "E-1003",
+          "E-1004",
+          "E-1005"
+        ]
+      },
+      {
+        "column": "department",
+        "dtype": "str",
+        "null_count": 11,
+        "null_pct": 4.45,
+        "unique_count": 5,
+        "uniqueness_pct": 2.02,
+        "sample_values": [
+          "Engineering",
+          "Operations",
+          "HR",
+          "Sales",
+          "Finance"
+        ]
+      },
+      {
+        "column": "hire_date",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 94,
+        "uniqueness_pct": 38.06,
+        "sample_values": [
+          "2020-12-09",
+          "2020-03-23",
+          "2022-10-07",
+          "2021-08-13",
+          "2021-04-24"
+        ]
+      },
+      {
+        "column": "dob",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 99,
+        "uniqueness_pct": 40.08,
+        "sample_values": [
+          "1983-04-05",
+          "1995-06-09",
+          "1972-01-22",
+          "1985-11-23",
+          "1984-12-19"
+        ]
+      },
+      {
+        "column": "ssn_last4",
+        "dtype": "float64",
+        "null_count": 9,
+        "null_pct": 3.64,
+        "unique_count": 96,
+        "uniqueness_pct": 38.87,
+        "sample_values": [
+          "9935.0",
+          "6514.0",
+          "5741.0",
+          "6313.0",
+          "7543.0"
+        ],
+        "min": 1104.0,
+        "max": 9935.0,
+        "negative_count": 0
+      },
+      {
+        "column": "plan_type",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "uniqueness_pct": 1.21,
+        "sample_values": [
+          "Vision",
+          "Dental",
+          "Medical"
+        ]
+      },
+      {
+        "column": "coverage_tier",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "uniqueness_pct": 1.21,
+        "sample_values": [
+          "Employee Only",
+          "Employee + Spouse",
+          "Family"
+        ]
+      },
+      {
+        "column": "dependent_count",
+        "dtype": "int64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 5,
+        "uniqueness_pct": 2.02,
+        "sample_values": [
+          "0",
+          "1",
+          "3",
+          "4",
+          "2"
+        ],
+        "min": 0.0,
+        "max": 4.0,
+        "negative_count": 0
+      },
+      {
+        "column": "effective_date",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 3,
+        "uniqueness_pct": 1.21,
+        "sample_values": [
+          "01/01/2026",
+          "2026-01-01",
+          "2019-06-01"
+        ]
+      },
+      {
+        "column": "employee_contribution",
+        "dtype": "float64",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 18,
+        "uniqueness_pct": 7.29,
+        "sample_values": [
+          "18.0",
+          "45.0",
+          "280.0",
+          "63.0",
+          "616.0"
+        ],
+        "min": -728.0,
+        "max": 728.0,
+        "negative_count": 3
+      }
+    ]
+  },
+  "brief": {
+    "executive_summary": "The dataset presents a detailed view of employee benefits enrollment but requires addressing several data quality issues before ETL processes can proceed. While the combination of employee_id and plan_type serves as a reliable primary key, issues with data integrity, such as negative contributions, need resolution. Additionally, the presence of potential PII necessitates strict data governance adherence.",
+    "recommended_grain_and_keys": "The dataset is at the grain of employee enrollment per benefits plan type. The combination of employee_id and plan_type is recommended as the primary key, as this combination uniquely identifies each row.",
+    "schema_and_casting_notes": [
+      "Ensure the 'employee_id' column remains a string for consistent handling of identifiers.",
+      "Cast 'hire_date', 'dob', and 'effective_date' to a consistent date format (e.g., YYYY-MM-DD) to support temporal analyses.",
+      "Convert 'ssn_last4' to string to prevent data loss in case of leading zeroes.",
+      "Consider handling 'employee_contribution' with float precision to maintain numerical integrity after resolving negative values."
+    ],
+    "data_quality_flags": [
+      {
+        "severity": "HIGH",
+        "issue": "Negative employee contributions found.",
+        "impact": "May signal erroneous data entries impacting premium calculations.",
+        "recommended_fix": "Review and correct or confirm negative values in 'employee_contribution'."
+      },
+      {
+        "severity": "HIGH",
+        "issue": "Effective dates precede hire dates in some cases.",
+        "impact": "May lead to invalid enrollment periods and skewed temporal analyses.",
+        "recommended_fix": "Verify hiring and effective dates for logical consistency across enrollments."
+      },
+      {
+        "severity": "MEDIUM",
+        "issue": "Department column contains null values.",
+        "impact": "Incompleteness might hinder department-based analytics.",
+        "recommended_fix": "Address missing department information through data imputation or cleansing."
+      },
+      {
+        "severity": "LOW",
+        "issue": "Mixed date formats in 'effective_date'.",
+        "impact": "May complicate date parsing during data integration.",
+        "recommended_fix": "Standardize effective_date entries to a uniform format."
+      }
+    ],
+    "pii_and_governance_alerts": [
+      "'ssn_last4' should be handled carefully as it contains potentially sensitive personal information that can be used to indirectly identify individuals. Consider masking or restricting access to this column."
+    ],
+    "client_clarification_questions": [
+      "Can we confirm if negative 'employee_contribution' values are accurate entries or errors?",
+      "Is there a reason for the mixed date formats in 'effective_date', and can these be standardized?",
+      "How should discrepancies with effective dates before hiring be handled? Would it indicate retroactive coverage?",
+      "What kind of data governance protocols are in place, specifically concerning PII like 'ssn_last4'?"
+    ]
+  }
+}

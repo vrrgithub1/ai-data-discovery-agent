@@ -1,0 +1,19 @@
+name: env-data-discovery
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - duckdb
+  - pydantic
+  - python-dotenv
+  - pytest
+  - pip
+  - pip:
+      - langgraph
+      - langchain-openai
+      - langchain-core
+      - streamlit
+      - plotly
