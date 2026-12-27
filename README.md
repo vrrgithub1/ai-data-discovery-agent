@@ -44,7 +44,7 @@ All counts and anomaly findings come from the deterministic profiling step. The 
 ai-data-discovery-agent/
 ├── app.py
 ├── environment.yml
-├── .env
+├── .env.example
 ├── .gitignore
 ├── data/
 │   └── raw/
