@@ -1,217 +1,235 @@
 {
   "profile": {
-    "row_count": 247,
-    "column_count": 10,
+    "row_count": 100000,
+    "column_count": 12,
     "duplicate_rows": 0,
     "key_checks": {
-      "employee_id_is_unique": false,
-      "employee_id_plus_plan_type_is_unique": true
+      "candidate_unique_columns": [
+        "Index",
+        "Customer Id",
+        "Phone 1",
+        "Phone 2"
+      ]
     },
-    "domain_flags": {
-      "negative_contributions": 3,
-      "family_tier_zero_dependents": 2,
-      "effective_before_hire": 4,
-      "mixed_effective_date_formats": 1
-    },
+    "domain_flags": {},
     "columns": [
       {
-        "column": "employee_id",
-        "dtype": "str",
-        "null_count": 0,
-        "null_pct": 0.0,
-        "unique_count": 100,
-        "uniqueness_pct": 40.49,
-        "sample_values": [
-          "E-1001",
-          "E-1002",
-          "E-1003",
-          "E-1004",
-          "E-1005"
-        ]
-      },
-      {
-        "column": "department",
-        "dtype": "str",
-        "null_count": 11,
-        "null_pct": 4.45,
-        "unique_count": 5,
-        "uniqueness_pct": 2.02,
-        "sample_values": [
-          "Engineering",
-          "Operations",
-          "HR",
-          "Sales",
-          "Finance"
-        ]
-      },
-      {
-        "column": "hire_date",
-        "dtype": "str",
-        "null_count": 0,
-        "null_pct": 0.0,
-        "unique_count": 94,
-        "uniqueness_pct": 38.06,
-        "sample_values": [
-          "2020-12-09",
-          "2020-03-23",
-          "2022-10-07",
-          "2021-08-13",
-          "2021-04-24"
-        ]
-      },
-      {
-        "column": "dob",
-        "dtype": "str",
-        "null_count": 0,
-        "null_pct": 0.0,
-        "unique_count": 99,
-        "uniqueness_pct": 40.08,
-        "sample_values": [
-          "1983-04-05",
-          "1995-06-09",
-          "1972-01-22",
-          "1985-11-23",
-          "1984-12-19"
-        ]
-      },
-      {
-        "column": "ssn_last4",
-        "dtype": "float64",
-        "null_count": 9,
-        "null_pct": 3.64,
-        "unique_count": 96,
-        "uniqueness_pct": 38.87,
-        "sample_values": [
-          "9935.0",
-          "6514.0",
-          "5741.0",
-          "6313.0",
-          "7543.0"
-        ],
-        "min": 1104.0,
-        "max": 9935.0,
-        "negative_count": 0
-      },
-      {
-        "column": "plan_type",
-        "dtype": "str",
-        "null_count": 0,
-        "null_pct": 0.0,
-        "unique_count": 3,
-        "uniqueness_pct": 1.21,
-        "sample_values": [
-          "Vision",
-          "Dental",
-          "Medical"
-        ]
-      },
-      {
-        "column": "coverage_tier",
-        "dtype": "str",
-        "null_count": 0,
-        "null_pct": 0.0,
-        "unique_count": 3,
-        "uniqueness_pct": 1.21,
-        "sample_values": [
-          "Employee Only",
-          "Employee + Spouse",
-          "Family"
-        ]
-      },
-      {
-        "column": "dependent_count",
+        "column": "Index",
         "dtype": "int64",
         "null_count": 0,
         "null_pct": 0.0,
-        "unique_count": 5,
-        "uniqueness_pct": 2.02,
+        "unique_count": 100000,
+        "uniqueness_pct": 100.0,
         "sample_values": [
-          "0",
           "1",
+          "2",
           "3",
           "4",
-          "2"
+          "5"
         ],
-        "min": 0.0,
-        "max": 4.0,
+        "min": 1.0,
+        "max": 100000.0,
         "negative_count": 0
       },
       {
-        "column": "effective_date",
+        "column": "Customer Id",
         "dtype": "str",
         "null_count": 0,
         "null_pct": 0.0,
-        "unique_count": 3,
-        "uniqueness_pct": 1.21,
+        "unique_count": 100000,
+        "uniqueness_pct": 100.0,
         "sample_values": [
-          "01/01/2026",
-          "2026-01-01",
-          "2019-06-01"
+          "ffeCAb7AbcB0f07",
+          "b687FfC4F1600eC",
+          "9FF9ACbc69dcF9c",
+          "b49edDB1295FF6E",
+          "3dcCbFEB17CCf2E"
         ]
       },
       {
-        "column": "employee_contribution",
-        "dtype": "float64",
+        "column": "First Name",
+        "dtype": "str",
         "null_count": 0,
         "null_pct": 0.0,
-        "unique_count": 18,
-        "uniqueness_pct": 7.29,
+        "unique_count": 690,
+        "uniqueness_pct": 0.69,
         "sample_values": [
-          "18.0",
-          "45.0",
-          "280.0",
-          "63.0",
-          "616.0"
-        ],
-        "min": -728.0,
-        "max": 728.0,
-        "negative_count": 3
+          "Jared",
+          "Marie",
+          "Elijah",
+          "Sheryl",
+          "Jeremy"
+        ]
+      },
+      {
+        "column": "Last Name",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 1000,
+        "uniqueness_pct": 1.0,
+        "sample_values": [
+          "Jarvis",
+          "Malone",
+          "Barrera",
+          "Montgomery",
+          "Houston"
+        ]
+      },
+      {
+        "column": "Company",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 71994,
+        "uniqueness_pct": 71.99,
+        "sample_values": [
+          "Sanchez-Fletcher",
+          "Mckay PLC",
+          "Marks and Sons",
+          "Kirby, Vaughn and Sanders",
+          "Lester-Manning"
+        ]
+      },
+      {
+        "column": "City",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 49154,
+        "uniqueness_pct": 49.15,
+        "sample_values": [
+          "Hatfieldshire",
+          "Robertsonburgh",
+          "Kimbury",
+          "Briannaview",
+          "South Brianna"
+        ]
+      },
+      {
+        "column": "Country",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 243,
+        "uniqueness_pct": 0.24,
+        "sample_values": [
+          "Eritrea",
+          "Botswana",
+          "Barbados",
+          "Antarctica (the territory South of 60 deg S)",
+          "Micronesia"
+        ]
+      },
+      {
+        "column": "Phone 1",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 100000,
+        "uniqueness_pct": 100.0,
+        "sample_values": [
+          "274.188.8773x41185",
+          "283-236-9529",
+          "8252703789",
+          "425.475.3586",
+          "+1-223-666-5313x4530"
+        ]
+      },
+      {
+        "column": "Phone 2",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 100000,
+        "uniqueness_pct": 100.0,
+        "sample_values": [
+          "001-215-760-4642x969",
+          "(189)129-8356x63741",
+          "459-916-7241x0909",
+          "(392)819-9063",
+          "252-488-3850x692"
+        ]
+      },
+      {
+        "column": "Email",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 99995,
+        "uniqueness_pct": 100.0,
+        "sample_values": [
+          "gabriellehartman@benjamin.com",
+          "kstafford@sexton.com",
+          "jeanettecross@brown.com",
+          "thomassierra@barrett.com",
+          "rubenwatkins@jacobs-wallace.info"
+        ]
+      },
+      {
+        "column": "Subscription Date",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 880,
+        "uniqueness_pct": 0.88,
+        "sample_values": [
+          "2021-11-11",
+          "2021-05-14",
+          "2021-03-17",
+          "2020-09-23",
+          "2020-09-18"
+        ]
+      },
+      {
+        "column": "Website",
+        "dtype": "str",
+        "null_count": 0,
+        "null_pct": 0.0,
+        "unique_count": 50471,
+        "uniqueness_pct": 50.47,
+        "sample_values": [
+          "https://www.mccarthy.info/",
+          "http://www.reynolds.com/",
+          "https://neal.com/",
+          "https://www.powell-bryan.com/",
+          "https://www.carrillo.com/"
+        ]
       }
     ]
   },
   "brief": {
-    "executive_summary": "The dataset presents a detailed view of employee benefits enrollment but requires addressing several data quality issues before ETL processes can proceed. While the combination of employee_id and plan_type serves as a reliable primary key, issues with data integrity, such as negative contributions, need resolution. Additionally, the presence of potential PII necessitates strict data governance adherence.",
-    "recommended_grain_and_keys": "The dataset is at the grain of employee enrollment per benefits plan type. The combination of employee_id and plan_type is recommended as the primary key, as this combination uniquely identifies each row.",
+    "executive_summary": "The dataset, comprising 100,000 rows and 12 columns, is clean and well-structured with no missing or duplicate values, making it readily suitable for ETL processing. Unique identifiers such as 'Customer Id' and 'Index' provide strong candidates for primary keys. Attention must be paid to PII detection, and questions should be addressed regarding the handling of date formats and column standardization.",
+    "recommended_grain_and_keys": "The dataset is at the granularity of one row per employee benefit enrollment record. Recommended primary keys are 'Customer Id' for consistency across datasets, with 'Index' as an operational surrogate key.",
     "schema_and_casting_notes": [
-      "Ensure the 'employee_id' column remains a string for consistent handling of identifiers.",
-      "Cast 'hire_date', 'dob', and 'effective_date' to a consistent date format (e.g., YYYY-MM-DD) to support temporal analyses.",
-      "Convert 'ssn_last4' to string to prevent data loss in case of leading zeroes.",
-      "Consider handling 'employee_contribution' with float precision to maintain numerical integrity after resolving negative values."
+      "Cast 'Index' to integer if any transformations require ensuring no decimals, although it's already an int64 type.",
+      "Ensure 'Customer Id' remains a string as it consolidates unique user information, even in encrypted form.",
+      "'Phone 1' and 'Phone 2' should be parsed and validated to adhere strictly to a uniform phone number format.",
+      "Cast 'Subscription Date' to a date type for accurate temporal analysis and potential filtering operations."
     ],
     "data_quality_flags": [
       {
         "severity": "HIGH",
-        "issue": "Negative employee contributions found.",
-        "impact": "May signal erroneous data entries impacting premium calculations.",
-        "recommended_fix": "Review and correct or confirm negative values in 'employee_contribution'."
-      },
-      {
-        "severity": "HIGH",
-        "issue": "Effective dates precede hire dates in some cases.",
-        "impact": "May lead to invalid enrollment periods and skewed temporal analyses.",
-        "recommended_fix": "Verify hiring and effective dates for logical consistency across enrollments."
+        "issue": "Potential format inconsistencies in phone numbers.",
+        "impact": "This could lead to erroneous contact detail processing, affecting communications and customer service actions.",
+        "recommended_fix": "Standardize phone number format to E.164 international format during ETL."
       },
       {
         "severity": "MEDIUM",
-        "issue": "Department column contains null values.",
-        "impact": "Incompleteness might hinder department-based analytics.",
-        "recommended_fix": "Address missing department information through data imputation or cleansing."
-      },
-      {
-        "severity": "LOW",
-        "issue": "Mixed date formats in 'effective_date'.",
-        "impact": "May complicate date parsing during data integration.",
-        "recommended_fix": "Standardize effective_date entries to a uniform format."
+        "issue": "Numerous non-unique 'First Name' and 'Subscription Date' values; not an issue but notable for potential grouping operations.",
+        "impact": "Could cause misinterpretation in unique analysis or aggregations over dates.",
+        "recommended_fix": "Ensure aggregations take uniqueness limitations into account, possibly enriching data if unique counts are needed."
       }
     ],
     "pii_and_governance_alerts": [
-      "'ssn_last4' should be handled carefully as it contains potentially sensitive personal information that can be used to indirectly identify individuals. Consider masking or restricting access to this column."
+      "All 'Email', 'Phone 1', and 'Phone 2' fields contain PII; they should be masked or encrypted before storage or internal sharing processes.",
+      "'Index' and 'Customer Id' fields, while unique, might also require consideration for masking if used for personally identifiable information."
     ],
     "client_clarification_questions": [
-      "Can we confirm if negative 'employee_contribution' values are accurate entries or errors?",
-      "Is there a reason for the mixed date formats in 'effective_date', and can these be standardized?",
-      "How should discrepancies with effective dates before hiring be handled? Would it indicate retroactive coverage?",
-      "What kind of data governance protocols are in place, specifically concerning PII like 'ssn_last4'?"
+      "What is the desired date format and time zone for 'Subscription Date' processing?",
+      "Are there any compliance regulations we should be aware of specific to 'Country' data handling?",
+      "How should phone numbers be standardized or validated, given diverse existing formats?",
+      "Do any particular governance policies apply to data sharing across geographic regions listed in 'Country'?"
     ]
   }
 }
